@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ ToDoリスト ♡</title>
+
+<!-- かわいい丸文字フォント -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 15px;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    background-color: #fff5f8;
+    background-image:
+        linear-gradient(45deg, #fce4ec 25%, transparent 25%),
+        linear-gradient(-45deg, #fce4ec 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #fce4ec 75%),
+        linear-gradient(-45deg, transparent 75%, #fce4ec 75%);
+    background-size: 35px 35px;
+    background-position: 0 0, 0 17.5px, 17.5px -17.5px, -17.5px 0;
+    color: #a65d78;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* タイトル */
+h1 {
+    margin: 10px 0 5px;
+    color: #d77e9c;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #fff;
+}
+
+.subtitle {
+    margin: 0 0 25px;
+    color: #c78ba0;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+/* レース */
+.lace {
+    height: 13px;
+    margin: 20px 0;
+    background:
+        radial-gradient(circle at 7px 0, transparent 7px, #e9a9bd 7.5px, #e9a9bd 8.5px, transparent 9px);
+    background-size: 14px 14px;
+    opacity: 0.8;
+}
+
+/* ハート */
+.decorations {
+    color: #e9a0b7;
+    font-size: 19px;
+    letter-spacing: 12px;
+    margin: 12px 0;
+}
+
+/* 入力欄 */
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+input[type="text"],
+input[type="date"] {
+    height: 43px;
+    border: 1.5px solid #efc1d0;
+    border-radius: 12px;
+    background: #fffafd;
+    color: #a65d78;
+    padding: 0 12px;
+    outline: none;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-size: 13px;
+    min-width: 0;
+}
+
+input[type="text"] {
+    flex: 1;
+}
+
+input[type="date"] {
+    width: 135px;
+}
+
+input:focus {
+    border-color: #d77e9c;
+    box-shadow: 0 0 0 3px #f9e1e9;
+}
+
+input::placeholder {
+    color: #d6a2b4;
+}
+
+/* 追加ボタン */
+#addButton {
+    height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eaa7bd, #d77e9c);
+    color: white;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c87593;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+#addButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #c87593;
+}
+
+#addButton:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #c87593;
+}
+
+/* ToDo一覧 */
+#todoList {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border: 1px solid #f2d2dd;
+    border-radius: 12px;
+    background: rgba(255, 250, 252, 0.9);
+    box-shadow: 0 3px 8px rgba(200, 130, 155, 0.08);
+}
+
+.todo-item input[type="checkbox"] {
+    accent-color: #d77e9c;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.todo-date {
+    color: #c58ba0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.completed .todo-text {
+    text-decoration: line-through;
+    color: #c9aab6;
+}
+
+.completed {
+    opacity: 0.7;
+}
+
+/* 削除ボタン */
+.delete-button {
+    border: none;
+    background: #f9e4eb;
+    color: #cc829c;
+    border-radius: 8px;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.delete-button:hover {
+    background: #f4d1de;
+}
+
+/* スマホ対応 */
+@media (max-width: 450px) {
+    .input-area {
+        gap: 5px;
+    }
+
+    input[type="date"] {
+        width: 115px;
+        font-size: 11px;
+        padding: 0 5px;
+    }
+
+    #addButton {
+        padding: 0 11px;
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="decorations">♡ 🎀 ♡</div>
+
+    <h1>♡ ToDoリスト ♡</h1>
+    <p class="subtitle">MY LITTLE TO DO LIST</p>
+
+    <div class="lace"></div>
+
+    <div class="decorations">♡ ♡ ♡</div>
+
+    <!-- 入力欄 -->
+    <div class="input-area">
+        <input
+            type="text"
+            id="todoInput"
+            placeholder="やることを入力..."
+        >
+
+        <input
+            type="date"
+            id="todoDate"
+        >
+
+        <button id="addButton">追加 ♡</button>
+    </div>
+
+    <!-- ToDo一覧 -->
+    <ul id="todoList"></ul>
+
+    <div class="decorations">♡ 🎀 ♡</div>
+
+    <div class="lace"></div>
+
+</div>
+
+<script>
+const todoInput = document.getElementById("todoInput");
+const todoDate = document.getElementById("todoDate");
+const addButton = document.getElementById("addButton");
+const todoList = document.getElementById("todoList");
+
+let todos = JSON.parse(localStorage.getItem("myTodos")) || [];
+
+// 保存
+function saveTodos() {
+    localStorage.setItem("myTodos", JSON.stringify(todos));
+}
+
+// 日付の表示
+function formatDate(date) {
+    if (!date) return "";
+
+    const parts = date.split("-");
+    return `${parts[1]}/${parts[2]}`;
+}
+
+// ToDo一覧の表示
+function displayTodos() {
+    todoList.innerHTML = "";
+
+    todos.forEach((todo, index) => {
+        const li = document.createElement("li");
+        li.className = "todo-item";
+
+        if (todo.completed) {
+            li.classList.add("completed");
+        }
+
+        // チェックボックス
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+
+        checkbox.addEventListener("change", () => {
+            todos[index].completed = checkbox.checked;
+            saveTodos();
+            displayTodos();
+        });
+
+        // やること
+        const text = document.createElement("span");
+        text.className = "todo-text";
+        text.textContent = todo.text;
+
+        // 期限
+        const date = document.createElement("span");
+        date.className = "todo-date";
+        date.textContent = formatDate(todo.date);
+
+        // 削除ボタン
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "削除";
+
+        deleteButton.addEventListener("click", () => {
+            todos.splice(index, 1);
+            saveTodos();
+            displayTodos();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(text);
+        li.appendChild(date);
+        li.appendChild(deleteButton);
+
+        todoList.appendChild(li);
+    });
+}
+
+// ToDoを追加
+function addTodo() {
+    const text = todoInput.value.trim();
+    const date = todoDate.value;
+
+    if (text === "") {
+        alert("やることを入力してね ♡");
+        return;
+    }
+
+    todos.push({
+        text: text,
+        date: date,
+        completed: false
+    });
+
+    saveTodos();
+    displayTodos();
+
+    todoInput.value = "";
+    todoDate.value = "";
+    todoInput.focus();
+}
+
+// 追加ボタン
+addButton.addEventListener("click", addTodo);
+
+// Enterキーでも追加
+todoInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        addTodo();
+    }
+});
+
+// 最初の表示
+displayTodos();
+</script>
+
+</body>
+</html>
+</html>
+
+
+
+
+
