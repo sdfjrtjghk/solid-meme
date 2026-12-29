@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>♡ ToDoリスト ♡</title>
-
-<!-- かわいい丸文字フォント -->
+<title>♡ TO DO list ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -38,15 +36,18 @@ body {
     text-align: center;
 }
 
-/* タイトル */
 h1 {
     margin: 10px 0 5px;
     color: #d77e9c;
-    font-family: "M PLUS Rounded 1c", sans-serif;
     font-size: 34px;
     font-weight: 800;
     letter-spacing: 2px;
     text-shadow: 2px 2px 0 #fff;
+}
+
+h2 {
+    color: #c87593;
+    font-size: 22px;
 }
 
 .subtitle {
@@ -57,17 +58,20 @@ h1 {
     font-weight: 500;
 }
 
-/* レース */
 .lace {
     height: 13px;
     margin: 20px 0;
-    background:
-        radial-gradient(circle at 7px 0, transparent 7px, #e9a9bd 7.5px, #e9a9bd 8.5px, transparent 9px);
+    background: radial-gradient(
+        circle at 7px 0,
+        transparent 7px,
+        #e9a9bd 7.5px,
+        #e9a9bd 8.5px,
+        transparent 9px
+    );
     background-size: 14px 14px;
     opacity: 0.8;
 }
 
-/* ハート */
 .decorations {
     color: #e9a0b7;
     font-size: 19px;
@@ -75,7 +79,52 @@ h1 {
     margin: 12px 0;
 }
 
-/* 入力欄 */
+/* メニュー */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.menu-button {
+    flex: 1;
+    max-width: 200px;
+    padding: 12px 10px;
+    border: 1.5px solid #efc1d0;
+    border-radius: 15px;
+    background: #fffafd;
+    color: #c78ba0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 3px 0 #efd1dc;
+}
+
+.menu-button.active {
+    background: linear-gradient(135deg, #eaa7bd, #d77e9c);
+    color: white;
+    border-color: #d77e9c;
+    box-shadow: 0 4px 0 #c87593;
+}
+
+.menu-button:active {
+    transform: translateY(2px);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ToDo入力 */
+
 .input-area {
     display: flex;
     align-items: center;
@@ -93,7 +142,7 @@ input[type="date"] {
     color: #a65d78;
     padding: 0 12px;
     outline: none;
-    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-family: inherit;
     font-size: 13px;
     min-width: 0;
 }
@@ -115,7 +164,6 @@ input::placeholder {
     color: #d6a2b4;
 }
 
-/* 追加ボタン */
 #addButton {
     height: 43px;
     padding: 0 17px;
@@ -123,7 +171,7 @@ input::placeholder {
     border-radius: 12px;
     background: linear-gradient(135deg, #eaa7bd, #d77e9c);
     color: white;
-    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -142,7 +190,8 @@ input::placeholder {
     box-shadow: 0 1px 0 #c87593;
 }
 
-/* ToDo一覧 */
+/* ToDoリスト */
+
 #todoList {
     list-style: none;
     padding: 0;
@@ -158,8 +207,8 @@ input::placeholder {
     padding: 12px 14px;
     border: 1px solid #f2d2dd;
     border-radius: 12px;
-    background: rgba(255, 250, 252, 0.9);
-    box-shadow: 0 3px 8px rgba(200, 130, 155, 0.08);
+    background: rgba(255,250,252,.9);
+    box-shadow: 0 3px 8px rgba(200,130,155,.08);
 }
 
 .todo-item input[type="checkbox"] {
@@ -190,10 +239,9 @@ input::placeholder {
 }
 
 .completed {
-    opacity: 0.7;
+    opacity: .7;
 }
 
-/* 削除ボタン */
 .delete-button {
     border: none;
     background: #f9e4eb;
@@ -201,7 +249,7 @@ input::placeholder {
     border-radius: 8px;
     padding: 6px 9px;
     cursor: pointer;
-    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-family: inherit;
     font-size: 12px;
     flex-shrink: 0;
 }
@@ -210,7 +258,146 @@ input::placeholder {
     background: #f4d1de;
 }
 
-/* スマホ対応 */
+/* 神経衰弱 */
+
+.game-description {
+    color: #c78ba0;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.game-status {
+    background: #fffafd;
+    border: 1.5px solid #f2d2dd;
+    border-radius: 15px;
+    padding: 13px;
+    margin: 18px 0;
+    color: #c87593;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(200,130,155,.08);
+}
+
+.game-count {
+    color: #c78ba0;
+    font-size: 12px;
+    margin: 8px 0 14px;
+}
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 390px;
+    margin: 18px auto;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    border: 1.5px solid #efc1d0;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fffafd, #fce8ef);
+    color: #d77e9c;
+    font-family: inherit;
+    font-size: clamp(24px, 6vw, 38px);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #efd1dc;
+    transition: transform .15s, background .15s;
+}
+
+.memory-card:not(:disabled):hover {
+    transform: translateY(-2px);
+    background: #f9dce7;
+}
+
+.memory-card:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #efd1dc;
+}
+
+.memory-card.flipped,
+.memory-card.matched {
+    background: #fffafd;
+}
+
+.memory-card.matched {
+    border-color: #e7a1b8;
+    background: #fbe4ec;
+    cursor: default;
+}
+
+.memory-card:disabled {
+    opacity: 1;
+}
+
+.game-actions {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.reset-button,
+.end-button {
+    border: none;
+    border-radius: 13px;
+    padding: 12px 20px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 12px 0;
+}
+
+.reset-button {
+    background: linear-gradient(135deg, #eaa7bd, #d77e9c);
+    box-shadow: 0 4px 0 #c87593;
+}
+
+.end-button {
+    background: #c9aab6;
+    box-shadow: 0 4px 0 #ad8997;
+}
+
+.reset-button:hover:not(:disabled),
+.end-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.reset-button:disabled,
+.end-button:disabled {
+    opacity: .45;
+    cursor: default;
+    box-shadow: none;
+}
+
+.game-rules {
+    color: #c78ba0;
+    font-size: 11px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.lock-message {
+    display: none;
+    margin: 20px 0;
+    padding: 22px 15px;
+    border: 1.5px dashed #e7a1b8;
+    border-radius: 16px;
+    background: #fffafd;
+    color: #c87593;
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+.lock-message.show {
+    display: block;
+}
+
+/* スマートフォン対応 */
+
 @media (max-width: 450px) {
     .input-area {
         gap: 5px;
@@ -230,6 +417,14 @@ input::placeholder {
     h1 {
         font-size: 28px;
     }
+
+    .memory-board {
+        gap: 7px;
+    }
+
+    .memory-card {
+        border-radius: 12px;
+    }
 }
 </style>
 </head>
@@ -240,31 +435,105 @@ input::placeholder {
 
     <div class="decorations">♡ 🎀 ♡</div>
 
-    <h1>♡ ToDoリスト ♡</h1>
-    <p class="subtitle">MY LITTLE TO DO LIST</p>
+    <h1>♡ MY LITTLE APP ♡</h1>
+
+    <p class="subtitle">MY LITTLE WORLD</p>
 
     <div class="lace"></div>
 
-    <div class="decorations">♡ ♡ ♡</div>
+    <!-- メニュー -->
 
-    <!-- 入力欄 -->
-    <div class="input-area">
-        <input
-            type="text"
-            id="todoInput"
-            placeholder="やることを入力..."
-        >
+    <div class="menu">
+        <button class="menu-button active" id="todoTab">
+            ♡ ToDoリスト
+        </button>
 
-        <input
-            type="date"
-            id="todoDate"
-        >
-
-        <button id="addButton">追加 ♡</button>
+        <button class="menu-button" id="gameTab">
+            ♡ 神経衰弱
+        </button>
     </div>
 
-    <!-- ToDo一覧 -->
-    <ul id="todoList"></ul>
+    <!-- ToDoリスト画面 -->
+
+    <section class="page active" id="todoPage">
+
+        <h2>♡ ToDoリスト ♡</h2>
+
+        <div class="decorations">♡ ♡ ♡</div>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="やることを入力..."
+            >
+
+            <input
+                type="date"
+                id="todoDate"
+            >
+
+            <button id="addButton">
+                追加 ♡
+            </button>
+
+        </div>
+
+        <ul id="todoList"></ul>
+
+    </section>
+
+    <!-- 神経衰弱画面 -->
+
+    <section class="page" id="gamePage">
+
+        <h2>♡ 神経衰弱 ♡</h2>
+
+        <div class="decorations">♡ 🎀 ♡</div>
+
+        <p class="game-description">
+            裏向きのカードを2枚めくって、同じ絵柄をそろえよう！
+        </p>
+
+        <div class="game-status" id="gameStatus">
+            ゲームを始めるとカードが表示されるよ ♡
+        </div>
+
+        <p class="game-count" id="gameCount">
+            プレイ回数：0 / 3
+        </p>
+
+        <div
+            class="memory-board"
+            id="memoryBoard"
+            aria-label="神経衰弱のカード"
+        ></div>
+
+        <div class="game-actions">
+
+            <button class="reset-button" id="resetGame">
+                ↻ もう一度遊ぶ ♡
+            </button>
+
+            <button class="end-button" id="endGame">
+                このゲームを終了する
+            </button>
+
+        </div>
+
+        <div class="lock-message" id="lockMessage">
+            ♡ 3回遊び終わりました ♡<br>
+            今回の神経衰弱はおしまい！<br>
+            ToDoリストは引き続き使えるよ 🎀
+        </div>
+
+        <p class="game-rules">
+            同じ絵柄がそろったカードは表向きのままになるよ ♡<br>
+            3回目のゲームが終わると、神経衰弱はロックされます。
+        </p>
+
+    </section>
 
     <div class="decorations">♡ 🎀 ♡</div>
 
@@ -273,6 +542,42 @@ input::placeholder {
 </div>
 
 <script>
+
+/* 画面切り替え */
+
+const todoTab = document.getElementById("todoTab");
+const gameTab = document.getElementById("gameTab");
+
+const todoPage = document.getElementById("todoPage");
+const gamePage = document.getElementById("gamePage");
+
+todoTab.addEventListener("click", () => {
+
+    todoPage.classList.add("active");
+    gamePage.classList.remove("active");
+
+    todoTab.classList.add("active");
+    gameTab.classList.remove("active");
+
+});
+
+gameTab.addEventListener("click", () => {
+
+    gamePage.classList.add("active");
+    todoPage.classList.remove("active");
+
+    gameTab.classList.add("active");
+    todoTab.classList.remove("active");
+
+    if (!roundStarted && gamesPlayed === 0 && !gameLocked) {
+        startRound();
+    }
+
+});
+
+
+/* ToDoリスト */
+
 const todoInput = document.getElementById("todoInput");
 const todoDate = document.getElementById("todoDate");
 const addButton = document.getElementById("addButton");
@@ -280,61 +585,75 @@ const todoList = document.getElementById("todoList");
 
 let todos = JSON.parse(localStorage.getItem("myTodos")) || [];
 
-// 保存
 function saveTodos() {
-    localStorage.setItem("myTodos", JSON.stringify(todos));
+
+    localStorage.setItem(
+        "myTodos",
+        JSON.stringify(todos)
+    );
+
 }
 
-// 日付の表示
 function formatDate(date) {
+
     if (!date) return "";
 
     const parts = date.split("-");
+
     return `${parts[1]}/${parts[2]}`;
+
 }
 
-// ToDo一覧の表示
 function displayTodos() {
+
     todoList.innerHTML = "";
 
     todos.forEach((todo, index) => {
+
         const li = document.createElement("li");
+
         li.className = "todo-item";
 
         if (todo.completed) {
             li.classList.add("completed");
         }
 
-        // チェックボックス
         const checkbox = document.createElement("input");
+
         checkbox.type = "checkbox";
         checkbox.checked = todo.completed;
 
         checkbox.addEventListener("change", () => {
+
             todos[index].completed = checkbox.checked;
+
             saveTodos();
             displayTodos();
+
         });
 
-        // やること
         const text = document.createElement("span");
+
         text.className = "todo-text";
         text.textContent = todo.text;
 
-        // 期限
         const date = document.createElement("span");
+
         date.className = "todo-date";
         date.textContent = formatDate(todo.date);
 
-        // 削除ボタン
         const deleteButton = document.createElement("button");
+
         deleteButton.className = "delete-button";
         deleteButton.textContent = "削除";
 
         deleteButton.addEventListener("click", () => {
+
             todos.splice(index, 1);
+
             saveTodos();
             displayTodos();
+
         });
 
         li.appendChild(checkbox);
@@ -343,17 +662,22 @@ function displayTodos() {
         li.appendChild(deleteButton);
 
         todoList.appendChild(li);
+
     });
+
 }
 
-// ToDoを追加
 function addTodo() {
+
     const text = todoInput.value.trim();
     const date = todoDate.value;
 
     if (text === "") {
+
         alert("やることを入力してね ♡");
+
         return;
+
     }
 
     todos.push({
@@ -367,27 +691,437 @@ function addTodo() {
 
     todoInput.value = "";
     todoDate.value = "";
+
     todoInput.focus();
+
 }
 
-// 追加ボタン
 addButton.addEventListener("click", addTodo);
 
-// Enterキーでも追加
-todoInput.addEventListener("keydown", (event) => {
+todoInput.addEventListener("keydown", event => {
+
     if (event.key === "Enter") {
         addTodo();
     }
+
 });
 
-// 最初の表示
 displayTodos();
+
+
+/* 神経衰弱 */
+
+const memoryBoard = document.getElementById("memoryBoard");
+const gameStatus = document.getElementById("gameStatus");
+const gameCount = document.getElementById("gameCount");
+
+const resetGame = document.getElementById("resetGame");
+const endGame = document.getElementById("endGame");
+
+const lockMessage = document.getElementById("lockMessage");
+
+const cardFaces = [
+    "♡",
+    "🎀",
+    "🍓",
+    "🌷",
+    "🌼",
+    "🧁"
+];
+
+let gamesPlayed = Number(
+    localStorage.getItem("memoryGamesPlayed") || 0
+);
+
+let gameLocked =
+    localStorage.getItem("memoryGameLocked") === "true";
+
+let roundStarted = false;
+
+let cards = [];
+
+let firstCard = null;
+let secondCard = null;
+
+let lockBoard = false;
+
+let matchedPairs = 0;
+let moves = 0;
+
+let mismatchTimer = null;
+
+
+/* プレイ回数を保存 */
+
+function saveGameProgress() {
+
+    localStorage.setItem(
+        "memoryGamesPlayed",
+        String(gamesPlayed)
+    );
+
+    localStorage.setItem(
+        "memoryGameLocked",
+        String(gameLocked)
+    );
+
+}
+
+
+/* 回数表示 */
+
+function updateGameCount() {
+
+    gameCount.textContent =
+        `プレイ回数：${Math.min(gamesPlayed, 3)} / 3`;
+
+}
+
+
+/* カードをシャッフル */
+
+function makeDeck() {
+
+    return [...cardFaces, ...cardFaces]
+
+        .map((face, index) => ({
+
+            face: face,
+            id: index,
+            matched: false,
+            flipped: false
+
+        }))
+
+        .sort(() => Math.random() - 0.5);
+
+}
+
+
+/* カードを画面に表示 */
+
+function renderCards() {
+
+    memoryBoard.innerHTML = "";
+
+    cards.forEach((card, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "memory-card";
+        button.type = "button";
+
+        button.textContent =
+            card.flipped || card.matched
+                ? card.face
+                : "♡";
+
+        if (card.flipped) {
+            button.classList.add("flipped");
+        }
+
+        if (card.matched) {
+            button.classList.add("matched");
+        }
+
+        button.disabled =
+            card.matched ||
+            lockBoard ||
+            gameLocked ||
+            !roundStarted;
+
+        button.setAttribute(
+            "aria-label",
+            card.flipped || card.matched
+                ? card.face
+                : "裏向きのカード"
+        );
+
+        button.addEventListener("click", () => {
+
+            flipCard(index);
+
+        });
+
+        memoryBoard.appendChild(button);
+
+    });
+
+}
+
+
+/* ゲーム開始 */
+
+function startRound() {
+
+    if (gameLocked || gamesPlayed >= 3) {
+
+        lockGame();
+
+        return;
+
+    }
+
+    gamesPlayed++;
+
+    saveGameProgress();
+
+    roundStarted = true;
+
+    matchedPairs = 0;
+    moves = 0;
+
+    firstCard = null;
+    secondCard = null;
+
+    lockBoard = false;
+
+    cards = makeDeck();
+
+    gameStatus.textContent =
+        "同じ絵柄のカードを2枚見つけてね ♡";
+
+    resetGame.disabled = true;
+    endGame.disabled = false;
+
+    lockMessage.classList.remove("show");
+
+    updateGameCount();
+    renderCards();
+
+}
+
+
+/* カードをめくる */
+
+function flipCard(index) {
+
+    if (!roundStarted || gameLocked || lockBoard) {
+        return;
+    }
+
+    const card = cards[index];
+
+    if (!card || card.flipped || card.matched) {
+        return;
+    }
+
+    card.flipped = true;
+
+    renderCards();
+
+    if (firstCard === null) {
+
+        firstCard = index;
+
+        return;
+
+    }
+
+    secondCard = index;
+
+    moves++;
+
+    lockBoard = true;
+
+
+    /* 同じ絵柄だった場合 */
+
+    if (
+        cards[firstCard].face ===
+        cards[secondCard].face
+    ) {
+
+        cards[firstCard].matched = true;
+        cards[secondCard].matched = true;
+
+        matchedPairs++;
+
+        firstCard = null;
+        secondCard = null;
+
+        lockBoard = false;
+
+        renderCards();
+
+        if (matchedPairs === cardFaces.length) {
+
+            finishRound(true);
+
+        } else {
+
+            gameStatus.textContent =
+                `ペアがそろったよ！ ♡　残り ${cardFaces.length - matchedPairs} ペア`;
+
+        }
+
+    } else {
+
+        /* 違う絵柄だった場合 */
+
+        gameStatus.textContent =
+            "ちがう絵柄だよ。もう一度！";
+
+        mismatchTimer = setTimeout(() => {
+
+            cards[firstCard].flipped = false;
+            cards[secondCard].flipped = false;
+
+            firstCard = null;
+            secondCard = null;
+
+            lockBoard = false;
+
+            renderCards();
+
+            gameStatus.textContent =
+                "次の2枚をめくってね ♡";
+
+        }, 850);
+
+    }
+
+}
+
+
+/* ゲーム終了 */
+
+function finishRound(cleared) {
+
+    roundStarted = false;
+
+    lockBoard = true;
+
+    if (mismatchTimer) {
+        clearTimeout(mismatchTimer);
+    }
+
+    gameStatus.textContent = cleared
+
+        ? `🎉 クリア！ ${moves} 回で全部そろったよ ♡`
+
+        : "このゲームは終了したよ ♡";
+
+
+    renderCards();
+
+
+    /* 3回目が終了した場合 */
+
+    if (gamesPlayed >= 3) {
+
+        gameLocked = true;
+
+        saveGameProgress();
+
+        lockGame();
+
+    } else {
+
+        resetGame.disabled = false;
+        endGame.disabled = true;
+
+        gameStatus.textContent +=
+            `　あと ${3 - gamesPlayed} 回遊べるよ！`;
+
+    }
+
+}
+
+
+/* 3回プレイ後のロック */
+
+function lockGame() {
+
+    gameLocked = true;
+
+    roundStarted = false;
+    lockBoard = true;
+
+    saveGameProgress();
+
+    updateGameCount();
+
+    resetGame.disabled = true;
+    endGame.disabled = true;
+
+    memoryBoard
+        .querySelectorAll("button")
+        .forEach(button => {
+
+            button.disabled = true;
+
+        });
+
+    lockMessage.classList.add("show");
+
+    if (gamesPlayed >= 3) {
+
+        gameStatus.textContent =
+            "神経衰弱は3回プレイしたのでロック中です ♡";
+
+    }
+
+}
+
+
+/* もう一度遊ぶボタン */
+
+resetGame.addEventListener("click", () => {
+
+    if (!roundStarted && !gameLocked) {
+
+        startRound();
+
+    }
+
+});
+
+
+/* ゲームを途中で終了するボタン */
+
+endGame.addEventListener("click", () => {
+
+    if (!roundStarted || gameLocked) {
+        return;
+    }
+
+    if (
+        confirm(
+            "このゲームを終了する？このプレイも1回として数えるよ。"
+        )
+    ) {
+
+        finishRound(false);
+
+    }
+
+});
+
+
+/* 最初の画面表示 */
+
+updateGameCount();
+
+if (gameLocked || gamesPlayed >= 3) {
+
+    lockGame();
+
+} else {
+
+    resetGame.disabled = true;
+    endGame.disabled = true;
+
+    cards = makeDeck();
+
+    renderCards();
+
+}
+
 </script>
 
 </body>
 </html>
-</html>
-
 
 
 
