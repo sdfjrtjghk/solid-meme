@@ -621,11 +621,35 @@ function formatDate(date) {
 
 }
 
+/* 期限が近い順に表示 */
+
 function displayTodos() {
 
     todoList.innerHTML = "";
 
-    todos.forEach((todo, index) => {
+    const sortedTodos = todos
+        .map((todo, originalIndex) => ({
+            todo: todo,
+            originalIndex: originalIndex
+        }))
+        .sort((a, b) => {
+
+            const dateA = a.todo.date || "9999-12-31";
+            const dateB = b.todo.date || "9999-12-31";
+
+            /* 日付が同じ場合は元の順番をキープ */
+
+            if (dateA < dateB) return -1;
+            if (dateA > dateB) return 1;
+
+            return a.originalIndex - b.originalIndex;
+
+        });
+
+    sortedTodos.forEach((item, displayIndex) => {
+
+        const todo = item.todo;
+        const originalIndex = item.originalIndex;
 
         const li = document.createElement("li");
 
@@ -642,7 +666,7 @@ function displayTodos() {
         decoration.className = "todo-decoration";
 
         decoration.textContent =
-            todoDecorations[index % todoDecorations.length];
+            todoDecorations[displayIndex % todoDecorations.length];
 
         const checkbox = document.createElement("input");
 
@@ -651,7 +675,7 @@ function displayTodos() {
 
         checkbox.addEventListener("change", () => {
 
-            todos[index].completed = checkbox.checked;
+            todos[originalIndex].completed = checkbox.checked;
 
             saveTodos();
             displayTodos();
@@ -675,7 +699,7 @@ function displayTodos() {
 
         deleteButton.addEventListener("click", () => {
 
-            todos.splice(index, 1);
+            todos.splice(originalIndex, 1);
 
             saveTodos();
             displayTodos();
