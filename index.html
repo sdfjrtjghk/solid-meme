@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>♡ TO DO list ♡</title>
+<title>♡ TO DO LIST ♡</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -435,7 +436,7 @@ input::placeholder {
 
     <div class="decorations">♡ 🎀 ♡</div>
 
-    <h1>♡ MY LITTLE APP ♡</h1>
+    <h1>♡ TO DO LIST ♡</h1>
 
     <p class="subtitle">MY LITTLE WORLD</p>
 
@@ -444,6 +445,7 @@ input::placeholder {
     <!-- メニュー -->
 
     <div class="menu">
+
         <button class="menu-button active" id="todoTab">
             ♡ ToDoリスト
         </button>
@@ -451,6 +453,7 @@ input::placeholder {
         <button class="menu-button" id="gameTab">
             ♡ 神経衰弱
         </button>
+
     </div>
 
     <!-- ToDoリスト画面 -->
@@ -994,6 +997,7 @@ function finishRound(cleared) {
 
     if (mismatchTimer) {
         clearTimeout(mismatchTimer);
+        mismatchTimer = null;
     }
 
     gameStatus.textContent = cleared
@@ -1122,6 +1126,7 @@ if (gameLocked || gamesPlayed >= 3) {
 
 </body>
 </html>
+
 
 
 
