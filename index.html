@@ -231,18 +231,44 @@ input::placeholder {
     flex-shrink: 0;
 }
 
-.todo-text {
+.todo-content {
     flex: 1;
     min-width: 0;
+}
+
+.todo-text {
+    display: block;
     font-size: 14px;
     font-weight: 500;
     overflow-wrap: anywhere;
 }
 
 .todo-date {
+    display: block;
     color: #c58ba0;
-    font-size: 11px;
-    white-space: nowrap;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.countdown {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #fce8ef;
+    color: #c87593;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.countdown.expired {
+    background: #f8dce3;
+    color: #c45d7c;
+}
+
+.countdown.no-deadline {
+    background: #f5edf0;
+    color: #bd9ba9;
 }
 
 .completed .todo-text {
@@ -251,6 +277,10 @@ input::placeholder {
 }
 
 .completed {
+    opacity: .7;
+}
+
+.completed .countdown {
     opacity: .7;
 }
 
@@ -649,7 +679,7 @@ function formatDeadline(date, time) {
 
 }
 
-/* 日付と時間を合わせて並び替え */
+/* 期限を数値に変換 */
 
 function getDeadlineValue(todo) {
 
@@ -664,6 +694,72 @@ function getDeadlineValue(todo) {
     ).getTime();
 
 }
+
+/* カウントダウン */
+
+function getCountdown(todo) {
+
+    if (!todo.date) {
+        return {
+            text: "期限なし ♡",
+            expired: false,
+            noDeadline: true
+        };
+    }
+
+    const deadline = getDeadlineValue(todo);
+    const now = Date.now();
+
+    const difference = deadline - now;
+
+    if (difference <= 0) {
+
+        return {
+            text: "期限切れ",
+            expired: true,
+            noDeadline: false
+        };
+
+    }
+
+    const totalMinutes = Math.floor(
+        difference / (1000 * 60)
+    );
+
+    const days = Math.floor(
+        totalMinutes / (60 * 24)
+    );
+
+    const hours = Math.floor(
+        (totalMinutes % (60 * 24)) / 60
+    );
+
+    const minutes = totalMinutes % 60;
+
+    let result = "あと ";
+
+    if (days > 0) {
+        result += `${days}日`;
+    }
+
+    if (hours > 0) {
+        result += `${hours}時間`;
+    }
+
+    if (minutes > 0 || (days === 0 && hours === 0)) {
+        result += `${minutes}分`;
+    }
+
+    return {
+        text: result,
+        expired: false,
+        noDeadline: false
+    };
+
+}
+
+
+/* ToDo表示 */
 
 function displayTodos() {
 
@@ -720,6 +816,10 @@ function displayTodos() {
 
         });
 
+        const content = document.createElement("div");
+
+        content.className = "todo-content";
+
         const text = document.createElement("span");
 
         text.className = "todo-text";
@@ -733,6 +833,30 @@ function displayTodos() {
             todo.date,
             todo.time
         );
+
+        const countdownData = getCountdown(todo);
+
+        const countdown = document.createElement("span");
+
+        countdown.className = "countdown";
+
+        if (countdownData.expired) {
+            countdown.classList.add("expired");
+        }
+
+        if (countdownData.noDeadline) {
+            countdown.classList.add("no-deadline");
+        }
+
+        countdown.textContent = countdownData.text;
+
+        content.appendChild(text);
+
+        if (todo.date) {
+            content.appendChild(date);
+        }
+
+        content.appendChild(countdown);
 
         const deleteButton = document.createElement("button");
 
@@ -750,8 +874,7 @@ function displayTodos() {
 
         li.appendChild(decoration);
         li.appendChild(checkbox);
-        li.appendChild(text);
-        li.appendChild(date);
+        li.appendChild(content);
         li.appendChild(deleteButton);
 
         todoList.appendChild(li);
@@ -759,6 +882,9 @@ function displayTodos() {
     });
 
 }
+
+
+/* ToDo追加 */
 
 function addTodo() {
 
@@ -812,7 +938,16 @@ todoInput.addEventListener("keydown", event => {
 
 });
 
+
+/* 1分ごとにカウントダウンを更新 */
+
 displayTodos();
+
+setInterval(() => {
+
+    displayTodos();
+
+}, 60 * 1000);
 
 
 /* 神経衰弱 */
@@ -1191,6 +1326,7 @@ if (gameLocked || gamesPlayed >= 3) {
 
 </body>
 </html>
+
 
 
 
