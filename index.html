@@ -129,31 +129,37 @@ h2 {
 .input-area {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     width: 100%;
     margin: 25px auto;
 }
 
 input[type="text"],
-input[type="date"] {
+input[type="date"],
+input[type="time"] {
     height: 43px;
     border: 1.5px solid #efc1d0;
     border-radius: 12px;
     background: #fffafd;
     color: #a65d78;
-    padding: 0 12px;
+    padding: 0 9px;
     outline: none;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     min-width: 0;
 }
 
 input[type="text"] {
     flex: 1;
+    width: 100px;
 }
 
 input[type="date"] {
-    width: 135px;
+    width: 125px;
+}
+
+input[type="time"] {
+    width: 105px;
 }
 
 input:focus {
@@ -167,7 +173,7 @@ input::placeholder {
 
 #addButton {
     height: 43px;
-    padding: 0 17px;
+    padding: 0 15px;
     border: none;
     border-radius: 12px;
     background: linear-gradient(135deg, #eaa7bd, #d77e9c);
@@ -405,19 +411,29 @@ input::placeholder {
 /* スマートフォン対応 */
 
 @media (max-width: 450px) {
+    body {
+        padding: 25px 10px;
+    }
+
     .input-area {
-        gap: 5px;
+        gap: 4px;
     }
 
     input[type="date"] {
-        width: 115px;
-        font-size: 11px;
-        padding: 0 5px;
+        width: 108px;
+        font-size: 10px;
+        padding: 0 4px;
+    }
+
+    input[type="time"] {
+        width: 88px;
+        font-size: 10px;
+        padding: 0 3px;
     }
 
     #addButton {
-        padding: 0 11px;
-        font-size: 12px;
+        padding: 0 9px;
+        font-size: 11px;
     }
 
     h1 {
@@ -478,6 +494,13 @@ input::placeholder {
             <input
                 type="date"
                 id="todoDate"
+                aria-label="期限の日付"
+            >
+
+            <input
+                type="time"
+                id="todoTime"
+                aria-label="期限の時間"
             >
 
             <button id="addButton">
@@ -586,12 +609,11 @@ gameTab.addEventListener("click", () => {
 
 const todoInput = document.getElementById("todoInput");
 const todoDate = document.getElementById("todoDate");
+const todoTime = document.getElementById("todoTime");
 const addButton = document.getElementById("addButton");
 const todoList = document.getElementById("todoList");
 
 let todos = JSON.parse(localStorage.getItem("myTodos")) || [];
-
-/* 神経衰弱と同じ絵文字 */
 
 const todoDecorations = [
     "♡",
@@ -611,17 +633,37 @@ function saveTodos() {
 
 }
 
-function formatDate(date) {
+function formatDeadline(date, time) {
 
     if (!date) return "";
 
     const parts = date.split("-");
 
-    return `${parts[1]}/${parts[2]}`;
+    let result = `${Number(parts[1])}/${Number(parts[2])}`;
+
+    if (time) {
+        result += ` ${time}`;
+    }
+
+    return result;
 
 }
 
-/* 期限が近い順に表示 */
+/* 日付と時間を合わせて並び替え */
+
+function getDeadlineValue(todo) {
+
+    if (!todo.date) {
+        return Number.MAX_SAFE_INTEGER;
+    }
+
+    const time = todo.time || "23:59";
+
+    return new Date(
+        `${todo.date}T${time}:00`
+    ).getTime();
+
+}
 
 function displayTodos() {
 
@@ -634,10 +676,8 @@ function displayTodos() {
         }))
         .sort((a, b) => {
 
-            const dateA = a.todo.date || "9999-12-31";
-            const dateB = b.todo.date || "9999-12-31";
-
-            /* 日付が同じ場合は元の順番をキープ */
+            const dateA = getDeadlineValue(a.todo);
+            const dateB = getDeadlineValue(b.todo);
 
             if (dateA < dateB) return -1;
             if (dateA > dateB) return 1;
@@ -658,8 +698,6 @@ function displayTodos() {
         if (todo.completed) {
             li.classList.add("completed");
         }
-
-        /* 飾りの絵文字 */
 
         const decoration = document.createElement("span");
 
@@ -690,7 +728,11 @@ function displayTodos() {
         const date = document.createElement("span");
 
         date.className = "todo-date";
-        date.textContent = formatDate(todo.date);
+
+        date.textContent = formatDeadline(
+            todo.date,
+            todo.time
+        );
 
         const deleteButton = document.createElement("button");
 
@@ -722,6 +764,7 @@ function addTodo() {
 
     const text = todoInput.value.trim();
     const date = todoDate.value;
+    const time = todoTime.value;
 
     if (text === "") {
 
@@ -731,10 +774,21 @@ function addTodo() {
 
     }
 
+    if (time && !date) {
+
+        alert("時間を設定するときは日付も入力してね ♡");
+
+        return;
+
+    }
+
     todos.push({
+
         text: text,
         date: date,
+        time: time,
         completed: false
+
     });
 
     saveTodos();
@@ -742,6 +796,7 @@ function addTodo() {
 
     todoInput.value = "";
     todoDate.value = "";
+    todoTime.value = "";
 
     todoInput.focus();
 
@@ -802,8 +857,6 @@ let moves = 0;
 let mismatchTimer = null;
 
 
-/* プレイ回数を保存 */
-
 function saveGameProgress() {
 
     localStorage.setItem(
@@ -818,18 +871,12 @@ function saveGameProgress() {
 
 }
 
-
-/* 回数表示 */
-
 function updateGameCount() {
 
     gameCount.textContent =
         `プレイ回数：${Math.min(gamesPlayed, 3)} / 3`;
 
 }
-
-
-/* カードをシャッフル */
 
 function makeDeck() {
 
@@ -847,9 +894,6 @@ function makeDeck() {
         .sort(() => Math.random() - 0.5);
 
 }
-
-
-/* カードを画面に表示 */
 
 function renderCards() {
 
@@ -900,9 +944,6 @@ function renderCards() {
 
 }
 
-
-/* ゲーム開始 */
-
 function startRound() {
 
     if (gameLocked || gamesPlayed >= 3) {
@@ -942,9 +983,6 @@ function startRound() {
 
 }
 
-
-/* カードをめくる */
-
 function flipCard(index) {
 
     if (!roundStarted || gameLocked || lockBoard) {
@@ -974,9 +1012,6 @@ function flipCard(index) {
     moves++;
 
     lockBoard = true;
-
-
-    /* 同じ絵柄だった場合 */
 
     if (
         cards[firstCard].face ===
@@ -1008,8 +1043,6 @@ function flipCard(index) {
 
     } else {
 
-        /* 違う絵柄だった場合 */
-
         gameStatus.textContent =
             "ちがう絵柄だよ。もう一度！";
 
@@ -1034,9 +1067,6 @@ function flipCard(index) {
 
 }
 
-
-/* ゲーム終了 */
-
 function finishRound(cleared) {
 
     roundStarted = false;
@@ -1055,9 +1085,6 @@ function finishRound(cleared) {
         : "このゲームは終了したよ ♡";
 
     renderCards();
-
-
-    /* 3回目が終了した場合 */
 
     if (gamesPlayed >= 3) {
 
@@ -1078,9 +1105,6 @@ function finishRound(cleared) {
     }
 
 }
-
-
-/* 3回プレイ後のロック */
 
 function lockGame() {
 
@@ -1115,9 +1139,6 @@ function lockGame() {
 
 }
 
-
-/* もう一度遊ぶボタン */
-
 resetGame.addEventListener("click", () => {
 
     if (!roundStarted && !gameLocked) {
@@ -1127,9 +1148,6 @@ resetGame.addEventListener("click", () => {
     }
 
 });
-
-
-/* ゲームを途中で終了するボタン */
 
 endGame.addEventListener("click", () => {
 
@@ -1173,6 +1191,7 @@ if (gameLocked || gamesPlayed >= 3) {
 
 </body>
 </html>
+
 
 
 
