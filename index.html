@@ -212,6 +212,11 @@ input::placeholder {
     box-shadow: 0 3px 8px rgba(200,130,155,.08);
 }
 
+.todo-decoration {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
 .todo-item input[type="checkbox"] {
     accent-color: #d77e9c;
     width: 17px;
@@ -460,8 +465,6 @@ input::placeholder {
 
     <section class="page active" id="todoPage">
 
-        <h2>♡ ToDoリスト ♡</h2>
-
         <div class="decorations">♡ ♡ ♡</div>
 
         <div class="input-area">
@@ -588,6 +591,17 @@ const todoList = document.getElementById("todoList");
 
 let todos = JSON.parse(localStorage.getItem("myTodos")) || [];
 
+/* 神経衰弱と同じ絵文字 */
+
+const todoDecorations = [
+    "♡",
+    "🎀",
+    "🍓",
+    "🌷",
+    "🌼",
+    "🧁"
+];
+
 function saveTodos() {
 
     localStorage.setItem(
@@ -620,6 +634,15 @@ function displayTodos() {
         if (todo.completed) {
             li.classList.add("completed");
         }
+
+        /* 飾りの絵文字 */
+
+        const decoration = document.createElement("span");
+
+        decoration.className = "todo-decoration";
+
+        decoration.textContent =
+            todoDecorations[index % todoDecorations.length];
 
         const checkbox = document.createElement("input");
 
@@ -659,6 +682,7 @@ function displayTodos() {
 
         });
 
+        li.appendChild(decoration);
         li.appendChild(checkbox);
         li.appendChild(text);
         li.appendChild(date);
@@ -1006,7 +1030,6 @@ function finishRound(cleared) {
 
         : "このゲームは終了したよ ♡";
 
-
     renderCards();
 
 
@@ -1126,6 +1149,7 @@ if (gameLocked || gamesPlayed >= 3) {
 
 </body>
 </html>
+
 
 
 
